@@ -135,14 +135,19 @@ func (s *ActivityService) getChartPastYear(user *models.User, darkTheme, hideAtt
 
 	canvas.Text(0, 15, fmt.Sprintf("%s to %s", helpers.FormatDateHuman(summaries[0].FromTime.T()), helpers.FormatDateHuman(summaries[len(summaries)-1].ToTime.T())))
 
+	// absolute path, because the chart is both inlined to the summary page and served stand-alone
+	dayLink := func(day time.Time) string {
+		return fmt.Sprintf("%s/summary?from=%s&amp;to=%s", s.config.Server.BasePath, helpers.FormatDate(day), helpers.FormatDate(day.AddDate(0, 0, 1)))
+	}
+
 	for i, s := range summaries {
 		total := s.TotalTime()
 		fillColor := utils.RGBAToHex(utils.FadeColors(colorRGBAMin, colorRGBAMax, float64(total)/float64(maxTotal)))
 
-		canvas.Group()
+		canvas.Link(dayLink(intervals[i][0]), "")
 		canvas.Title(fmt.Sprintf("%s on %s", helpers.FmtWakatimeDuration(total), helpers.FormatDateHuman(s.FromTime.T())))
 		canvas.Rect(float64(i/gridRows)*(cellWidth+cellSpacing), 25+float64((i%gridRows)*(cellHeight+cellSpacing)), cellWidth, cellHeight, fmt.Sprintf("fill: %s", fillColor))
-		canvas.Gend()
+		canvas.LinkEnd()
 	}
 
 	if !hideAttribution {
