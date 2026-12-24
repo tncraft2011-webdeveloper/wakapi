@@ -31,7 +31,7 @@ PetiteVue.createApp({
         }
     },
     mounted({userId}) {
-        fetch(`api/activity/chart/${userId}.svg?dark&noattr`)
+        fetch(`api/activity/chart/${userId}.svg?dark&noattr&links`)
             .then(res => res.text())
             .then(data => this.activityChartSvg = data)
     }
