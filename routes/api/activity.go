@@ -73,7 +73,7 @@ func (h *ActivityApiHandler) GetActivityChart(w http.ResponseWriter, r *http.Req
 
 	paramDark := r.URL.Query().Has("dark") && r.URL.Query().Get("dark") != "false"
 	paramNoAttr := r.URL.Query().Has("noattr") && r.URL.Query().Get("noattr") != "false" // no attribution (no wakapi logo in bottom left corner)
-	paramLinks := r.URL.Query().Has("links") && r.URL.Query().Get("links") != "false" // link tiles to the respective day's summary (only for the chart's owner)
+	paramLinks := r.URL.Query().Has("links") && r.URL.Query().Get("links") != "false"    // link tiles to the respective day's summary (only for the chart's owner)
 
 	chart, err := h.activityService.GetChart(requestedUser, models.IntervalPast12Months, paramDark, paramNoAttr, paramLinks && isOwner, utils.IsNoCache(r, 6*time.Hour))
 	if err != nil {
